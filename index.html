@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice Generator — Multi Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ LEFT: EDITOR PANEL ============ -->
+  <aside class="editor no-print">
+    <div class="editor-head">
+      <h1>Invoice Generator</h1>
+      <p>Fill details, pick a template, download as PDF.</p>
+    </div>
+
+    <div class="field-group">
+      <h2>Your Business</h2>
+      <label>Logo <span class="hint">(optional)</span></label>
+      <div class="logo-row">
+        <div id="logoPreview" class="logo-preview">No Logo</div>
+        <input type="file" id="logoInput" accept="image/*">
+        <button type="button" id="logoRemove" class="btn-ghost small">Remove</button>
+      </div>
+      <label>Business Name</label>
+      <input type="text" id="companyName" placeholder="e.g. Dropx Ecom Pvt. Ltd.">
+      <label>Address</label>
+      <textarea id="companyAddress" rows="2" placeholder="Street, City, State, PIN"></textarea>
+      <div class="two-col">
+        <div>
+          <label>Email</label>
+          <input type="text" id="companyEmail" placeholder="hello@business.com">
+        </div>
+        <div>
+          <label>Phone</label>
+          <input type="text" id="companyPhone" placeholder="+91 98765 43210">
+        </div>
+      </div>
+      <div class="two-col">
+        <div>
+          <label>GSTIN <span class="hint">(optional)</span></label>
+          <input type="text" id="companyGst" placeholder="22AAAAA0000A1Z5">
+        </div>
+        <div>
+          <label>Website <span class="hint">(optional)</span></label>
+          <input type="text" id="companyWeb" placeholder="www.business.com">
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <h2>Bill To (Client)</h2>
+      <label>Client Name</label>
+      <input type="text" id="clientName" placeholder="Client / Company name">
+      <label>Address</label>
+      <textarea id="clientAddress" rows="2" placeholder="Client address"></textarea>
+      <div class="two-col">
+        <div>
+          <label>Email</label>
+          <input type="text" id="clientEmail" placeholder="client@email.com">
+        </div>
+        <div>
+          <label>Phone</label>
+          <input type="text" id="clientPhone" placeholder="+91 ...">
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <h2>Invoice Details</h2>
+      <div class="two-col">
+        <div>
+          <label>Invoice No.</label>
+          <input type="text" id="invoiceNumber" placeholder="INV-0001">
+        </div>
+        <div>
+          <label>Currency</label>
+          <select id="currency">
+            <option value="₹" selected>₹ INR (Indian Rupee)</option>
+            <option value="$">$ USD (US Dollar)</option>
+            <option value="€">€ EUR (Euro)</option>
+            <option value="£">£ GBP (British Pound)</option>
+            <option value="AED">AED (UAE Dirham)</option>
+          </select>
+        </div>
+      </div>
+      <div class="two-col">
+        <div>
+          <label>Invoice Date</label>
+          <input type="date" id="invoiceDate">
+        </div>
+        <div>
+          <label>Due Date</label>
+          <input type="date" id="dueDate">
+        </div>
+      </div>
+      <button type="button" id="autoInvoiceNo" class="btn-ghost small">Auto-generate Invoice No.</button>
+    </div>
+
+    <div class="field-group">
+      <h2>Items</h2>
+      <div id="itemsEditor" class="items-editor">
+        <!-- item rows injected by JS -->
+      </div>
+      <button type="button" id="addItem" class="btn-secondary small">+ Add Item</button>
+    </div>
+
+    <div class="field-group">
+      <h2>Tax &amp; Discount</h2>
+      <div class="two-col">
+        <div>
+          <label>Tax / GST (%)</label>
+          <input type="number" id="taxPercent" value="0" min="0" step="0.01">
+        </div>
+        <div>
+          <label>Discount (%)</label>
+          <input type="number" id="discountPercent" value="0" min="0" step="0.01">
+        </div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <h2>Notes / Terms</h2>
+      <textarea id="notes" rows="3" placeholder="Payment terms, bank details, thank-you note, etc.">Thank you for your business!</textarea>
+    </div>
+
+    <div class="field-group">
+      <h2>Template</h2>
+      <div id="templateTabs" class="template-tabs">
+        <button type="button" class="tab-btn active" data-template="modern">Modern</button>
+        <button type="button" class="tab-btn" data-template="classic">Classic</button>
+        <button type="button" class="tab-btn" data-template="minimal">Minimal</button>
+        <button type="button" class="tab-btn" data-template="corporate">Corporate</button>
+      </div>
+      <label>Accent Color</label>
+      <div class="color-row">
+        <button type="button" class="swatch" data-color="#0F6E5B" style="background:#0F6E5B"></button>
+        <button type="button" class="swatch" data-color="#1D4ED8" style="background:#1D4ED8"></button>
+        <button type="button" class="swatch" data-color="#B91C1C" style="background:#B91C1C"></button>
+        <button type="button" class="swatch" data-color="#C9A24B" style="background:#C9A24B"></button>
+        <button type="button" class="swatch" data-color="#4B5563" style="background:#4B5563"></button>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button type="button" id="printBtn" class="btn-primary">⬇ Download / Print PDF</button>
+      <button type="button" id="saveBtn" class="btn-secondary">Save Draft</button>
+      <button type="button" id="loadBtn" class="btn-ghost">Load Draft</button>
+      <button type="button" id="resetBtn" class="btn-ghost">Reset</button>
+    </div>
+    <p class="footnote">Sab data sirf aapke browser (localStorage) mein save hota hai — koi server nahi.</p>
+  </aside>
+
+  <!-- ============ RIGHT: LIVE PREVIEW ============ -->
+  <main class="preview-wrap">
+    <div id="invoicePreview" class="invoice-paper template-modern">
+
+      <header class="inv-header">
+        <div class="inv-brand">
+          <div id="previewLogo" class="preview-logo"></div>
+          <div class="inv-brand-text">
+            <div id="pvCompanyName" class="brand-name">Your Business Name</div>
+            <div id="pvCompanyAddress" class="brand-sub"></div>
+            <div class="brand-contact">
+              <span id="pvCompanyEmail"></span>
+              <span id="pvCompanyPhone"></span>
+            </div>
+            <div id="pvCompanyGst" class="brand-sub"></div>
+          </div>
+        </div>
+        <div class="inv-title-block">
+          <div class="inv-title">INVOICE</div>
+          <div class="inv-meta">
+            <div><span>Invoice #</span><b id="pvInvoiceNumber">INV-0001</b></div>
+            <div><span>Date</span><b id="pvInvoiceDate">--</b></div>
+            <div><span>Due</span><b id="pvDueDate">--</b></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="inv-parties">
+        <div class="party">
+          <div class="party-label">Billed By</div>
+          <div id="pvFromName" class="party-name">—</div>
+          <div id="pvFromAddress" class="party-sub"></div>
+        </div>
+        <div class="party">
+          <div class="party-label">Billed To</div>
+          <div id="pvToName" class="party-name">—</div>
+          <div id="pvToAddress" class="party-sub"></div>
+        </div>
+      </section>
+
+      <table class="inv-table">
+        <thead>
+          <tr>
+            <th class="col-desc">Description</th>
+            <th class="col-qty">Qty</th>
+            <th class="col-rate">Rate</th>
+            <th class="col-amt">Amount</th>
+          </tr>
+        </thead>
+        <tbody id="pvItemsBody">
+        </tbody>
+      </table>
+
+      <section class="inv-totals">
+        <div class="totals-box">
+          <div class="t-row"><span>Subtotal</span><b id="pvSubtotal">0.00</b></div>
+          <div class="t-row"><span id="pvDiscountLabel">Discount</span><b id="pvDiscount">0.00</b></div>
+          <div class="t-row"><span id="pvTaxLabel">Tax</span><b id="pvTax">0.00</b></div>
+          <div class="t-row grand"><span>Total Due</span><b id="pvGrandTotal">0.00</b></div>
+        </div>
+      </section>
+
+      <section class="inv-notes">
+        <div class="notes-label">Notes</div>
+        <div id="pvNotes" class="notes-text"></div>
+      </section>
+
+      <footer class="inv-footer">
+        <span>Generated with Invoice Generator</span>
+      </footer>
+    </div>
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
